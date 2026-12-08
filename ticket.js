@@ -1,6 +1,6 @@
 (() => {
 const KEY='afterhours-ticket-v1';
-const ROOMS=[['A','The Right Hand'],['B','Bound to Respect'],['C','The Impasse'],['D','Closing Time']];
+const ROOMS=[['A','The Right Hand'],['B','A Body Bound'],['C','The Impasse'],['D','Closing Time']];
 const TOTAL={A:5,B:5};
 const CHOICE={A:'Gave up A: relativism',B:'Gave up B: the conviction',C:'Gave up C: the history'};
 let mem=null;
@@ -25,7 +25,7 @@ const ticket=(full,preview)=>{
   const w=el('div','tk');w.setAttribute('role','group');w.setAttribute('aria-label','Your ticket');
   const m=el('div','tk-main');
   const top=el('div','tk-top');top.append(el('span','', 'Admit one'),el('span','', 'No. '+tk.no));
-  m.append(top,el('div','tk-title','After Hours'),el('div','tk-sub','A museum of moral uncertainty'));
+  m.append(top,el('div','tk-title','After Hours'),el('div','tk-sub','A museum of reflective equilibrium'));
   const nm=el('div','tk-name');const shown=preview!=null?preview:tk.name;
   const who=el('span','who'+(shown?'':' empty'),shown||'Your name here');
   nm.append(el('span','lbl','Visitor'),who);m.append(nm);
@@ -53,7 +53,7 @@ if(form&&inp){
   const btn=form.querySelector('button');const lbl=()=>{btn.textContent=t&&t.name?'Update ticket':'Issue ticket';};lbl();
   inp.addEventListener('input',()=>{preview=inp.value.trim().slice(0,40);renderAll();});
   form.addEventListener('submit',e=>{e.preventDefault();const v=inp.value.trim().slice(0,40);if(!v){inp.focus();if(msg)msg.textContent='Write a name for your ticket.';return;}
-    ensure();t.name=v;save();preview=null;renderAll();lbl();if(msg)msg.textContent='Ticket issued to '+v+'. Keep it with you.';});
+    ensure();t.name=v;save();preview=null;renderAll();lbl();if(msg)msg.textContent='Ticket issued to '+v+'. Have fun exploring!';});
 }
 const tear=document.getElementById('tear');
 if(tear){let armed=false;tear.addEventListener('click',()=>{
@@ -61,12 +61,12 @@ if(tear){let armed=false;tear.addEventListener('click',()=>{
   t=null;mem=null;try{localStorage.removeItem(KEY);}catch(e){}preview=null;if(inp)inp.value='';renderAll();if(msg)msg.textContent='Ticket torn up. A new one starts at the entrance.';tear.textContent='Tear up ticket';armed=false;});}
 
 /* small ticket in the corner */
-if(!document.querySelector('[data-ticket]')&&!document.body.classList.contains('title-page')){
+if(!document.querySelector('.boxoffice')&&!document.body.classList.contains('title-page')){
   mini=el('button','tk-mini');mini.type='button';
   const d=el('span','dots');ROOMS.forEach(()=>d.append(el('span')));mini.append(d,el('span','lab','Ticket'));
   const hud=document.querySelector('.hud');
   const logo=document.querySelector('nav .logo');
-  if(hud){mini.classList.add('inhud');hud.append(mini);}else if(logo){mini.classList.add('innav');logo.after(mini);}else document.body.append(mini);
+  if(logo){mini.classList.add('innav');logo.after(mini);}else document.body.append(mini);
   const pop=el('div','tk-pop');pop.hidden=true;pop.setAttribute('role','dialog');pop.setAttribute('aria-modal','true');pop.setAttribute('aria-label','Your ticket');
   const inr=el('div','in'),slot=el('div');slot.dataset.ticket='';const close=el('button','close','Close');close.type='button';
   inr.append(slot,close);pop.append(inr);document.body.append(pop);
@@ -78,5 +78,6 @@ if(!document.querySelector('[data-ticket]')&&!document.body.classList.contains('
   if(justStamped){mini.classList.add('bump');const l=mini.querySelector('.lab');setTimeout(()=>{l.textContent='Stamped · Exhibition '+justStamped;},50);setTimeout(renderAll,2600);}
 }
 renderAll();
+document.querySelectorAll('[data-visitor-name]').forEach(n=>{n.textContent=t&&t.name?', '+t.name:'';});document.querySelectorAll('[data-visitor-name-mid]').forEach(n=>{n.textContent=t&&t.name?', '+t.name+',':'';});
 if(justStamped&&mini){mini.querySelector('.lab').textContent='Stamped · Exhibition '+justStamped;setTimeout(renderAll,2600);}
 })();

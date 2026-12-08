@@ -1,6 +1,6 @@
 (() => {
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
-const TITLES={"left-hand": "The Left Hand", "right-hand": "The Right Hand", "visitor": "The Visitor", "callatians": "The Greeks and the Callatians", "mission": "The Civilizing Mission", "child": "The Left-Handed Child", "1850": "The Fugitive Slave Act", "1852": "Frederick Douglass speaks", "1857": "Dred Scott v. Sandford", "loop": "The Suspicion Loop", "unsaid": "What Relativism Cannot Say"};
+const TITLES={"left-hand": "Aka Ekpe", "right-hand": "Aka Nri", "visitor": "Embodied Morality", "mission": "Òyìnbó Madness", "child": "Relativism’s Imperfections", "1850": "No Jury", "1852": "The Fifth of July", "realism": "Critical Moral Realism"};
 const note=t=>{const n=$('#note');if(n)n.textContent=t;};
 
 /* turn pictures around */
@@ -39,7 +39,7 @@ const render=()=>{
     if(id&&s.dataset.cur!==id){s.dataset.cur=id;s.innerHTML='';const img=new Image();img.className='photo';img.alt=s.dataset.alt||'';img.src='/_blob/'+encodeURIComponent(id);s.appendChild(img);}
     else if(!id&&s.dataset.cur){delete s.dataset.cur;s.innerHTML=orig.get(s);}
   });
-  $$('[data-credit]').forEach(p=>{const d=state[p.dataset.credit];p.textContent=d&&typeof d.credit==='string'&&d.credit?'Photo: '+d.credit:'';});
+  $$('[data-credit]').forEach(p=>{if(!p.dataset.orig)p.dataset.orig=p.textContent||' ';const d=state[p.dataset.credit];p.textContent=d&&typeof d.credit==='string'&&d.credit?'Photo: '+d.credit:p.dataset.orig.trim();});
   $$('[data-restore]').forEach(b=>{b.hidden=!state[b.dataset.restore];});
   $$('[data-upload]').forEach(b=>{b.textContent=state[b.dataset.upload]?'Replace photo':'Use my photo';});
   $$('[data-credit-form]').forEach(f=>{const d=state[f.dataset.creditForm];f.hidden=!(d&&document.body.classList.contains('curator'));const inp=f.querySelector('input');if(d&&document.activeElement!==inp)inp.value=typeof d.credit==='string'?d.credit:'';});
@@ -66,7 +66,7 @@ const render=()=>{
     const u=e.target.closest('[data-upload]'),r=e.target.closest('[data-restore]'),sc=e.target.closest('[data-save-credit]');
     if(u){target=u.dataset.upload;input.value='';input.click();}
     if(r){const id=r.dataset.restore,old=state[id]&&state[id].assetId;r.disabled=true;
-      try{await db.doc('pictures/'+id).delete();if(old)assets.delete(old).catch(()=>{});note('Original drawing restored.');}catch(err){note('Could not restore that picture. Try again.');}
+      try{await db.doc('pictures/'+id).delete();if(old)assets.delete(old).catch(()=>{});note('Original picture restored.');}catch(err){note('Could not restore that picture. Try again.');}
       r.disabled=false;}
     if(sc){const id=sc.dataset.saveCredit,v=$('#credit-'+id).value.trim().slice(0,200);sc.disabled=true;
       try{await db.doc('pictures/'+id).update({credit:v});note('Credit saved.');}catch(err){note('Could not save that credit.');}
