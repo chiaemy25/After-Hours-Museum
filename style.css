@@ -395,3 +395,7 @@ a.glass.btnish:hover,a.glass.btnish:focus-visible{background:#fff}
 /* no stray gaps: keep child margins inside their sections */
 main,section,footer{display:flow-root}
 .note{margin-bottom:0}
+
+/* captions for the title-page and Floor pictures */
+.hero .shot .pcap{position:absolute;left:0;right:0;bottom:0;margin:0;padding:24px 18px 12px;font-size:12.5px;line-height:1.4;color:#f3ede4;background:linear-gradient(transparent,rgba(0,0,0,.65));z-index:2}
+.about .imgw .pcap{font-size:13px;font-style:italic;opacity:.75;margin:14px 0 0;padding-right:90px;line-height:1.45}
